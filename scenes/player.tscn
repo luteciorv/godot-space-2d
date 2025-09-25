@@ -32,19 +32,20 @@ animations = [{
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_d2wvv"]
-radius = 27.000046
+radius = 21.4321
 
 [node name="Player" type="Area2D"]
 script = ExtResource("1_qlg0r")
 
 [node name="Sprite" type="AnimatedSprite2D" parent="."]
-scale = Vector2(0.5, 0.5)
+scale = Vector2(0.4, 0.4)
 sprite_frames = SubResource("SpriteFrames_y4r1p")
 animation = &"walk"
-frame_progress = 0.5896684
+frame = 1
+frame_progress = 0.9049028
 
 [node name="Hitbox" type="CollisionShape2D" parent="."]
-position = Vector2(0.57, -2.95)
+position = Vector2(0.57, -3.915)
 shape = SubResource("CircleShape2D_d2wvv")
 
 [connection signal="body_entered" from="." to="." method="OnBodyEntered"]

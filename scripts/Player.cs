@@ -34,6 +34,13 @@ public partial class Player : Area2D
 		PlayAnimation();
 	}
 
+	public void Start(Vector2 position)
+	{
+		Position = position;
+		Show();
+		GetNode<CollisionShape2D>("Hitbox").Disabled = false;
+	}
+
 	private void Move(float delta)
 	{
 		if (_velocity.Length() > 0)		
@@ -81,4 +88,11 @@ public partial class Player : Area2D
 			_animatedSprite.FlipV = _velocity.Y > 0;
 		}
     }
+
+	private void OnBodyEntered(Node2D body)
+	{
+		Hide();
+		EmitSignal(SignalName.Hit);
+		GetNode<CollisionShape2D>("Hitbox").SetDeferred(CollisionShape2D.PropertyName.Disabled, true);
+	}
 }

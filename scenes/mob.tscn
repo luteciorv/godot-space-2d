@@ -1,5 +1,6 @@
-[gd_scene load_steps=9 format=3 uid="uid://biw8ghkmv5qvo"]
+[gd_scene load_steps=10 format=3 uid="uid://biw8ghkmv5qvo"]
 
+[ext_resource type="Script" uid="uid://42w7mpa2uqlg" path="res://scripts/Mob.cs" id="1_ebxvl"]
 [ext_resource type="Texture2D" uid="uid://clhh4nmqa84y" path="res://art/enemyFlyingAlt_1.png" id="1_h8ps3"]
 [ext_resource type="Texture2D" uid="uid://bx3fl6nar8qw0" path="res://art/enemyFlyingAlt_2.png" id="2_ebxvl"]
 [ext_resource type="Texture2D" uid="uid://okgjah608u6x" path="res://art/enemySwimming_1.png" id="3_wpivu"]
@@ -44,16 +45,17 @@ animations = [{
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_fla60"]
-radius = 33.0
-height = 66.0
+radius = 18.395
+height = 46.79
 
 [node name="Mob" type="RigidBody2D"]
 collision_mask = 0
 gravity_scale = 0.0
+script = ExtResource("1_ebxvl")
 metadata/_edit_group_ = true
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
-scale = Vector2(0.75, 0.75)
+scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_m0elm")
 animation = &"fly"
 frame_progress = 0.40931278
@@ -63,3 +65,5 @@ position = Vector2(7.605, 0)
 shape = SubResource("CapsuleShape2D_fla60")
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="OnVisibleOnScreenNotifierScreenExited"]
