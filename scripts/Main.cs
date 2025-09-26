@@ -19,7 +19,10 @@ public partial class Main : Node
 		GetNode<Timer>("MobTimer").Stop();
 		GetNode<Timer>("ScoreTimer").Stop();
 		GetNode<Hud>("HUD").ShowGameOver();
-	}
+
+        GetNode<AudioStreamPlayer2D>("Music").Stop();
+        GetNode<AudioStreamPlayer2D>("DeathSound").Play();
+    }
 
 	public void NewGame()
 	{
@@ -34,6 +37,8 @@ public partial class Main : Node
 		var hud = GetNode<Hud>("HUD");
 		hud.UpdateScore(_score);
 		hud.ShowMessage("Get Ready!");
+
+		GetNode<AudioStreamPlayer2D>("Music").Play();
 	}
 
 	public void OnScoreTimerTimeout()
