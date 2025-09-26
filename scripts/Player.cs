@@ -10,21 +10,20 @@ public partial class Player : Area2D
 	[Export]
 	public int Speed { get; set; } = 400;
 
-	public Vector2 ScreenSize;
-
+	private Vector2 _screenSize;
 	private Vector2 _velocity = Vector2.Zero;
 	private AnimatedSprite2D _animatedSprite;
+	private CollisionShape2D _hitbox;
 
-	// Called when the node enters the scene tree for the first time.
-	public override void _Ready()
+    public override void _Ready()
 	{
 		Hide();
 
-		ScreenSize = GetViewportRect().Size;
+		_screenSize = GetViewportRect().Size;
         _animatedSprite = GetNode<AnimatedSprite2D>("Sprite");
+		_hitbox = GetNode<CollisionShape2D>("Hitbox");
     }
 
-    // Called every frame. 'delta' is the elapsed time since the previous frame.
     public override void _Process(double delta)
 	{
 		_velocity = SetPosition();
@@ -37,7 +36,7 @@ public partial class Player : Area2D
 	{
 		Position = position;
 		Show();
-		GetNode<CollisionShape2D>("Hitbox").Disabled = false;
+		_hitbox.Disabled = false;
 	}
 
 	private void Move(float delta)
@@ -46,7 +45,7 @@ public partial class Player : Area2D
 			_velocity = _velocity.Normalized() * Speed;				
 
 		Position += _velocity * delta;
-		Position = new Vector2(x: Mathf.Clamp(Position.X, 0, ScreenSize.X), y: Mathf.Clamp(Position.Y, 0, ScreenSize.Y));
+		Position = new Vector2(x: Mathf.Clamp(Position.X, 0, _screenSize.X), y: Mathf.Clamp(Position.Y, 0, _screenSize.Y));
 	}
 
 	private Vector2 SetPosition()
@@ -88,10 +87,10 @@ public partial class Player : Area2D
 		}
     }
 
-	private void OnBodyEntered(Node2D body)
+	private void OnHit(Node2D other)
 	{
 		Hide();
 		EmitSignal(SignalName.Hit);
-		GetNode<CollisionShape2D>("Hitbox").SetDeferred(CollisionShape2D.PropertyName.Disabled, true);
+		_hitbox.SetDeferred(CollisionShape2D.PropertyName.Disabled, true);
 	}
 }

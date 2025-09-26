@@ -1,4 +1,5 @@
 using Godot;
+using System.Threading.Tasks;
 
 namespace firstgame.scripts;
 
@@ -8,52 +9,76 @@ public partial class Main : Node
 	public PackedScene MobScene { get; set; }
 
 	private int _score;
+	private Player _player;
+	private Mob _mob;
+	private Hud _hud;
+
+	private Marker2D _startPosition;
+
+	private AudioStreamPlayer2D _music;
+	private AudioStreamPlayer2D _deathSound;
+
+	private Timer _mobTimer;
+	private Timer _scoreTimer;    
+	private Timer _startTimer;    
 
     public override void _Ready()
     {
-		GetTree().CallGroup("mobs", Node.MethodName.QueueFree);
+		_player = GetNode<Player>("Player");
+        _hud = GetNode<Hud>("HUD");
+
+        _startPosition = GetNode<Marker2D>("StartPosition");
+
+        _music = GetNode<AudioStreamPlayer2D>("Music");
+        _deathSound = GetNode<AudioStreamPlayer2D>("DeathSound");
+
+        _mobTimer = GetNode<Timer>("MobTimer");
+        _scoreTimer = GetNode<Timer>("ScoreTimer");
+        _startTimer = GetNode<Timer>("StartTimer");
+
+        GetTree().CallGroup("mobs", Node.MethodName.QueueFree);
     }
 
 	public void GameOver()
 	{
-		GetNode<Timer>("MobTimer").Stop();
-		GetNode<Timer>("ScoreTimer").Stop();
-		GetNode<Hud>("HUD").ShowGameOver();
+		_mobTimer.Stop();
+		_scoreTimer.Stop();
+		_ = GameOverAsync();
 
-        GetNode<AudioStreamPlayer2D>("Music").Stop();
-        GetNode<AudioStreamPlayer2D>("DeathSound").Play();
+        _music.Stop();
+        _deathSound.Play();
     }
+
+	public async Task GameOverAsync() =>
+		await _hud.ShowGameOver();
 
 	public void NewGame()
 	{
 		_score = 0;
+		
+		_player.Start(_startPosition.Position);
 
-		var player = GetNode<Player>("Player");
-		var startPosition = GetNode<Marker2D>("StartPosition");
-		player.Start(startPosition.Position);
+		_startTimer.Start();
 
-		GetNode<Timer>("StartTimer").Start();
+		_hud.UpdateScore(_score);
+		_hud.ShowMessage("Get Ready!");
 
-		var hud = GetNode<Hud>("HUD");
-		hud.UpdateScore(_score);
-		hud.ShowMessage("Get Ready!");
-
-		GetNode<AudioStreamPlayer2D>("Music").Play();
+		_music.Play();
 	}
 
-	public void OnScoreTimerTimeout()
+	private void OnUpdateScore()
 	{
 		_score++;
-		GetNode<Hud>("HUD").UpdateScore(_score);
+		_hud.UpdateScore(_score);
 	}
 
-	public void OnStartTimerTimeout()
+    private void OnResetTimers()
 	{
-		GetNode<Timer>("MobTimer").Start();
-		GetNode<Timer>("ScoreTimer").Start();
+		_mobTimer.Start();
+		_scoreTimer.Start();
 	}
 
-	public void OnMobTimerTimeout()
+    private void OnSpawnMob()
 	{
 		Mob mob = MobScene.Instantiate<Mob>();
 

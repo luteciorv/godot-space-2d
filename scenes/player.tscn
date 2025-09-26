@@ -48,4 +48,4 @@ frame_progress = 0.9049028
 position = Vector2(0.57, -3.915)
 shape = SubResource("CircleShape2D_d2wvv")
 
-[connection signal="body_entered" from="." to="." method="OnBodyEntered"]
+[connection signal="body_entered" from="." to="." method="OnHit"]

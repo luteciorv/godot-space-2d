@@ -8,54 +8,53 @@ public partial class Hud : CanvasLayer
 	[Signal]
 	public delegate void StartGameEventHandler();
 
-	// Called when the node enters the scene tree for the first time.
-	public override void _Ready()
-	{
-	}
+	private Label _message;
+	private Timer _messageTimer;
+	private Button _startButton;
+	private Label _score;
 
-	// Called every frame. 'delta' is the elapsed time since the previous frame.
-	public override void _Process(double delta)
-	{
-	}
+    public override void _Ready()
+    {
+		_message = GetNode<Label>("Message");
+		_messageTimer = GetNode<Timer>("MessageTimer");
+		_startButton = GetNode<Button>("Start");
+		_score = GetNode<Label>("Score");
+    }
 
 	public void ShowMessage(string text)
-	{
-		var message = GetNode<Label>("Message");
-		message.Text = text;
-		message.Show();
+	{		
+		_message.Text = text;
+		_message.Show();
 
-		GetNode<Timer>("MessageTimer").Start();
+		_messageTimer.Start();
 	}
 
 	public async Task ShowGameOver()
 	{
 		ShowMessage("Game Over");
+		
+		await ToSignal(_messageTimer, Timer.SignalName.Timeout);
 
-		var messageTimer = GetNode<Timer>("MessageTimer");
-		await ToSignal(messageTimer, Timer.SignalName.Timeout);
-
-		var message = GetNode<Label>("Message");
-		message.Text = "Dodge to Survive!";
-		message.Show();
+		_message.Text = "Dodge to Survive!";
+		_message.Show();
 
 		await ToSignal(GetTree().CreateTimer(1), SceneTreeTimer.SignalName.Timeout);
-		GetNode<Button>("Start").Show();
+        _startButton.Show();
 	}
 
 	public void UpdateScore(int score)
 	{
-		GetNode<Label>("Score").Text = score.ToString();
+		_score.Text = score.ToString();
 	}
 
 	private void OnStartButtonPressed()
 	{
-		GetNode<Button>("Start").Hide();
+		_startButton.Hide();
 		EmitSignal(SignalName.StartGame);
 	}
 
 	private void OnMessageTimerTimeout()
 	{
-		GetNode<Label>("Message").Hide();
+		_message.Hide();
 	}
-
 }
