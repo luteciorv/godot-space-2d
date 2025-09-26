@@ -1,5 +1,6 @@
 using Godot;
-using System;
+
+namespace firstgame.scripts;
 
 public partial class Mob : RigidBody2D
 {

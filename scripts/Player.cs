@@ -1,7 +1,6 @@
 using Godot;
-using System;
 
-namespace Scripts;
+namespace firstgame.scripts;
 
 public partial class Player : Area2D
 {

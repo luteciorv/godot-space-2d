@@ -1,8 +1,9 @@
-[gd_scene load_steps=5 format=3 uid="uid://cw6qtf4ln6x70"]
+[gd_scene load_steps=6 format=3 uid="uid://cw6qtf4ln6x70"]
 
 [ext_resource type="Script" uid="uid://c4jrfw5a6u5u6" path="res://scripts/Main.cs" id="1_sugp2"]
 [ext_resource type="PackedScene" uid="uid://biw8ghkmv5qvo" path="res://scenes/mob.tscn" id="2_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://dx7h7bt23vk84" path="res://scenes/player.tscn" id="3_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://c4utpkdt7r0qa" path="res://scenes/hud.tscn" id="4_jyhfs"]
 
 [sub_resource type="Curve2D" id="Curve2D_tefeu"]
 _data = {
@@ -16,6 +17,7 @@ MobScene = ExtResource("2_jyhfs")
 
 [node name="Player" parent="." instance=ExtResource("3_tbgi4")]
 position = Vector2(-120, 112)
+Speed = 300
 
 [node name="MobTimer" type="Timer" parent="."]
 wait_time = 0.5
@@ -34,7 +36,10 @@ curve = SubResource("Curve2D_tefeu")
 
 [node name="MobSpawnLocation" type="PathFollow2D" parent="MobPath"]
 
+[node name="HUD" parent="." instance=ExtResource("4_jyhfs")]
+
 [connection signal="Hit" from="Player" to="." method="GameOver"]
 [connection signal="timeout" from="MobTimer" to="." method="OnMobTimerTimeout"]
 [connection signal="timeout" from="ScoreTimer" to="." method="OnScoreTimerTimeout"]
 [connection signal="timeout" from="StartTimer" to="." method="OnStartTimerTimeout"]
+[connection signal="StartGame" from="HUD" to="." method="NewGame"]

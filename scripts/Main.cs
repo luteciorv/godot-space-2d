@@ -1,6 +1,6 @@
 using Godot;
-using Scripts;
-using System;
+
+namespace firstgame.scripts;
 
 public partial class Main : Node
 {
@@ -9,21 +9,16 @@ public partial class Main : Node
 
 	private int _score;
 
-	// Called when the node enters the scene tree for the first time.
-	public override void _Ready()
-	{
-		//NewGame();
-	}
-
-	// Called every frame. 'delta' is the elapsed time since the previous frame.
-	public override void _Process(double delta)
-	{
-	}
+    public override void _Ready()
+    {
+		GetTree().CallGroup("mobs", Node.MethodName.QueueFree);
+    }
 
 	public void GameOver()
 	{
 		GetNode<Timer>("MobTimer").Stop();
 		GetNode<Timer>("ScoreTimer").Stop();
+		GetNode<Hud>("HUD").ShowGameOver();
 	}
 
 	public void NewGame()
@@ -35,11 +30,16 @@ public partial class Main : Node
 		player.Start(startPosition.Position);
 
 		GetNode<Timer>("StartTimer").Start();
+
+		var hud = GetNode<Hud>("HUD");
+		hud.UpdateScore(_score);
+		hud.ShowMessage("Get Ready!");
 	}
 
 	public void OnScoreTimerTimeout()
 	{
 		_score++;
+		GetNode<Hud>("HUD").UpdateScore(_score);
 	}
 
 	public void OnStartTimerTimeout()
